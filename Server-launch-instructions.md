@@ -20,7 +20,7 @@ docker run -d -p 8080:8080 \
 
 ### Version 2 - credentials in an environment file
 
-Prepare a file "env.list" in the main directory with the following structure:
+Prepare a file ".env" in the main directory with the following structure:
 ```
 CTB_DB_NAME=database name
 CTB_DB_HOST=hostname
@@ -29,7 +29,7 @@ CTB_DB_PWD=password
 ```
 And start the container with the command:
 ```
-docker run -d -p 8080:8080 --env-file env.list ctb
+docker run -d -p 8080:8080 --env-file .env ctb
 ```
 
 ### Fast testing 
@@ -66,5 +66,5 @@ docker kill `docker container ls -q`
 
 Whole test (killing old, building and starting the new one) can be done with one command:
 ```
-docker kill `docker container ls -q` ; docker build . -t ctb && docker run -d -p 8080:8080 --env-file env.list ctb
+docker kill `docker container ls -q` ; docker build . -t ctb && docker run -d -p 8080:8080 --env-file .env ctb
 ```
