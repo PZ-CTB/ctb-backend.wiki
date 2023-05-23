@@ -13,12 +13,24 @@ python3.11 -m pip install -r src/server/requirements.txt
 
 ### Starting the server
 
+#### Set the environment
+
+Fill and execute the following commands to set the environment variables:
+```
+export CTB_DB_NAME="database_name"
+export CTB_DB_USER="database_user"
+export CTB_DB_PWD="database_password"
+export CTB_DB_HOST="database_host"
+```
+
+#### Start the server
+
 Fill and execute the following command:
 ```
-python3.11 -m gunicorn --bind [IP]:[PORT] src.server.main:create_app()
+python3.11 -m gunicorn --bind [IP]:[PORT] "src.server.main:create_app()"
 ```
 For example:
 ```
-python3.11 -m gunicorn --bind 0.0.0.0:8080 src.server.main:create_app()
+python3.11 -m gunicorn --bind 0.0.0.0:8080 "src.server.main:create_app()"
 ```
 
