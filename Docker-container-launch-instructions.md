@@ -34,6 +34,8 @@ docker run -d -p 8080:8080 --env-file .env ctb
 
 ### Fast testing 
 
+##### Check logs
+
 In both versions of launching on the command line you should see a long hashcode, f.e.: 
 ```
 38c916eace58ab24460e01e07d825fecfd9fbb58d4246e1512bc3ed9e9c5964b
@@ -71,6 +73,16 @@ INFO: server.schema_validator.SchemaValidator.initialize(): Schemas loaded.
 Warning: Despite invalid credentials to the database makes the program completely inoperable, the container could still running.
 In case of any errors or warning, kill the container (the following step), check configuration and try to start it again.
 
+##### Check with a browser
+Go to the page:
+```
+http://localhost:8080/
+```
+
+If the server works correctly you should see:
+```
+Hello, World!
+```
 
 ## Killing the container
 
