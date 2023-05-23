@@ -1,6 +1,6 @@
 ## How to run the server from a command-line?
 
-Required system packages: python3.11, python3.11-pip
+Required system packages: python3.11, python3.11-pip, libsasl2-dev, libldap2-dev, libssl-dev, libpq5
 
 ### Installing python packages
 
