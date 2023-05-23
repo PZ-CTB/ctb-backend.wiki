@@ -5,6 +5,7 @@ Required system packages: python3.11, python3.11-pip
 ### Installing python packages
 
 Go to the main directory of the project.
+
 Install the python requirements with the command:
 ```
 python3.11 -m pip install -r src/server/requirements.txt 
