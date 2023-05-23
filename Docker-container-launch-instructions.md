@@ -2,7 +2,7 @@
 
 Create an image:
 ```
-docker build . -t ctb
+docker build . -t ctbbackend
 ```
 
 ### Version 1 - credentials in a command line
@@ -15,7 +15,7 @@ docker run -d -p 8080:8080 \
     -e CTB_DB_HOST='hostname' \
     -e CTB_DB_USER='username' \
     -e CTB_DB_PWD='password' \
-    ctb
+    ctbbackend
 ```
 
 ### Version 2 - credentials in an environment file
@@ -29,7 +29,7 @@ CTB_DB_PWD=password
 ```
 And start the container with the command:
 ```
-docker run -d -p 8080:8080 --env-file .env ctb
+docker run -d -p 8080:8080 --env-file .env ctbbackend
 ```
 
 ### Fast testing 
@@ -48,8 +48,8 @@ docker ps
 
 On the first column of the list you should see fragment (beginning) of the hashcode, f.e.:
 ```
-CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS                                       NAMES
-38c916eace58   ctb       "gunicorn --bind 0.0…"   3 seconds ago   Up 2 seconds   0.0.0.0:8080->8080/tcp, :::8080->8080/tcp   awesome_blackburn
+CONTAINER ID   IMAGE        COMMAND                  CREATED          STATUS          PORTS                                       NAMES
+2f1b6cd06f04   ctbbackend   "gunicorn --bind 0.0…"   13 seconds ago   Up 12 seconds   0.0.0.0:8080->8080/tcp, :::8080->8080/tcp   condescending_bose
 ```
 
 As a second step of checking execute the command:
@@ -58,7 +58,7 @@ docker logs <hashcode>
 ```
 in the example:
 ```
-docker logs 38c916eace58ab24460e01e07d825fecfd9fbb58d4246e1512bc3ed9e9c5964b
+docker logs 2f1b6cd06f040a8c4c09640db2b6e45c96f549ffd302c4353021d664fa99bcd0
 ```
 
 You should not see any errors, or warning, f.e.:
@@ -108,7 +108,7 @@ docker kill `docker container ls -q`
 
 Whole test (killing old, building and starting the new one) can be done with one command:
 ```
-docker kill `docker container ls -q` ; docker build . -t ctb && docker run -d -p 8080:8080 --env-file .env ctb
+docker kill `docker container ls -q` ; docker build . -t ctbbackend && docker run -d -p 8080:8080 --env-file .env ctbbackend
 ```
 
 ## Files included in the container:
