@@ -34,13 +34,43 @@ docker run -d -p 8080:8080 --env-file .env ctb
 
 ### Fast testing 
 
-Test connection (in your browser): `https://localhost:8080/`.
-You should see the following content:
+In both versions of launching on the command line you should see a long hashcode, f.e.: 
 ```
-Hello, World!
-Hello, Database!
+38c916eace58ab24460e01e07d825fecfd9fbb58d4246e1512bc3ed9e9c5964b
 ```
-In any other case, something gone bad.
+
+For checking if the container is working, execute the command:
+```
+docker ps
+```
+
+On the first column of the list you should see fragment (beginning) of the hashcode, f.e.:
+```
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS                                       NAMES
+38c916eace58   ctb       "gunicorn --bind 0.0…"   3 seconds ago   Up 2 seconds   0.0.0.0:8080->8080/tcp, :::8080->8080/tcp   awesome_blackburn
+```
+
+As a second step of checking execute the command:
+```
+docker logs <hashcode>
+```
+in the example:
+```
+docker logs 38c916eace58ab24460e01e07d825fecfd9fbb58d4246e1512bc3ed9e9c5964b
+```
+
+You should not see any errors, or warning, f.e.:
+```
+[2023-05-23 05:33:35 +0000] [1] [INFO] Starting gunicorn 20.1.0
+[2023-05-23 05:33:35 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+[2023-05-23 05:33:35 +0000] [1] [INFO] Using worker: sync
+[2023-05-23 05:33:35 +0000] [7] [INFO] Booting worker with pid: 7
+INFO: server.schema_validator.SchemaValidator.initialize(): Loading schemas...
+INFO: server.schema_validator.SchemaValidator.initialize(): Schemas loaded.
+``` 
+Warning: Despite invalid credentials to the database makes the program completely inoperable, the container could still running.
+In case of any errors or warning, kill the container (the following step), check configuration and try to start it again.
+
 
 ## Killing the container
 
