@@ -1,4 +1,4 @@
-## How to run the server in a Docker container?
+## How to run the server from a command-line?
 
 Required system packages: python3.11, python3.11-pip
 
