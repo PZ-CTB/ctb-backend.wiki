@@ -98,3 +98,55 @@ Whole test (killing old, building and starting the new one) can be done with one
 ```
 docker kill `docker container ls -q` ; docker build . -t ctb && docker run -d -p 8080:8080 --env-file .env ctb
 ```
+
+## Files included in the container:
+
+Tree of */app* directory
+
+```
+.
+├── requirements.txt
+├── res
+│   ├── datasets
+│   │   ├── coin_Bitcoin.csv
+│   │   ├── dumpMaker.py
+│   │   ├── example_articles.csv
+│   │   └── example_tweets.csv
+│   ├── dump.sql
+│   ├── schema.sql
+│   └── schemas
+│       ├── buy.json
+│       ├── deposit.json
+│       ├── login.json
+│       ├── register.json
+│       └── withdraw.json
+└── src
+    ├── __init__.py
+    └── server
+        ├── __init__.py
+        ├── auth
+        │   ├── __init__.py
+        │   ├── auth_controller.py
+        │   ├── auth_service.py
+        │   └── token_service.py
+        ├── constants.py
+        ├── database
+        │   ├── __init__.py
+        │   ├── database_handler.py
+        │   ├── database_message.py
+        │   └── database_provider.py
+        ├── main.py
+        ├── requirements.txt
+        ├── responses.py
+        ├── schema_validator.py
+        ├── static
+        │   └── openapi.yaml
+        ├── stock_market
+        │   ├── __init__.py
+        │   ├── stock_market_controller.py
+        │   └── stock_market_service.py
+        └── wallet
+            ├── __init__.py
+            ├── wallet_controller.py
+            └── wallet_service.py
+```
